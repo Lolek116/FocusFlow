@@ -1,0 +1,20 @@
+{
+  "name": "FocusFlow - The Ultimate Ambient Study Hub",
+  "short_name": "FocusFlow",
+  "description": "A productivity web app combining Pomodoro timer, task management, and ambient sounds",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#6366f1",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "categories": ["productivity", "education", "utilities"],
+  "lang": "en",
+  "dir": "ltr"
+}

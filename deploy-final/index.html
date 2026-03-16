@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusFlow - The Ultimate Ambient Study Hub | Pomodoro Timer & Productivity App</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="FocusFlow is the ultimate ambient study hub combining Pomodoro timer, task management, and ambient sounds. Boost your productivity with customizable study sessions and distraction-free environment.">
+    <meta name="keywords" content="Pomodoro timer, study app, productivity, focus, ambient sounds, task management, student tools, time management">
+    <meta name="author" content="FocusFlow Team">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="FocusFlow - The Ultimate Ambient Study Hub">
+    <meta property="og:description" content="Boost your productivity with Pomodoro timer, task management, and ambient sounds. Perfect for students and professionals.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://comfy-ganache-f58053.netlify.app">
+    <meta property="og:image" content="https://comfy-ganache-f58053.netlify.app/og-image.png">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="FocusFlow - The Ultimate Ambient Study Hub">
+    <meta name="twitter:description" content="Boost your productivity with Pomodoro timer, task management, and ambient sounds.">
+    <meta name="twitter:image" content="https://comfy-ganache-f58053.netlify.app/og-image.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+    
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Manifest for PWA -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Theme color -->
+    <meta name="theme-color" content="#6366f1">
+    
+    <!-- Apple touch icon -->
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1 class="app-title">FocusFlow</h1>
+            <p class="app-subtitle">Your Ultimate Ambient Study Hub</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Pomodoro Timer Section -->
+            <section class="timer-section">
+                <div class="timer-container">
+                    <div class="timer-display">
+                        <div class="time" id="timerDisplay">25:00</div>
+                        <div class="session-type" id="sessionType">Work Session</div>
+                    </div>
+                    <div class="timer-controls">
+                        <button id="startBtn" class="btn btn-primary">Start</button>
+                        <button id="pauseBtn" class="btn btn-secondary">Pause</button>
+                        <button id="resetBtn" class="btn btn-tertiary">Reset</button>
+                    </div>
+                    <div class="timer-settings">
+                        <div class="setting-group">
+                            <label for="workDuration">Work Duration</label>
+                            <input type="number" id="workDuration" min="1" max="60" value="25">
+                        </div>
+                        <div class="setting-group">
+                            <label for="breakDuration">Break Duration</label>
+                            <input type="number" id="breakDuration" min="1" max="30" value="5">
+                        </div>
+                        <div class="setting-group">
+                            <label for="longBreakDuration">Long Break</label>
+                            <input type="number" id="longBreakDuration" min="1" max="60" value="15">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Task List Section -->
+            <section class="tasks-section">
+                <div class="tasks-container">
+                    <h2>Tasks</h2>
+                    <div class="task-input-container">
+                        <input type="text" id="taskInput" placeholder="Add a new task...">
+                        <button id="addTaskBtn" class="btn btn-primary">Add</button>
+                    </div>
+                    <div class="task-filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="active">Active</button>
+                        <button class="filter-btn" data-filter="completed">Completed</button>
+                    </div>
+                    <ul id="taskList" class="task-list"></ul>
+                </div>
+            </section>
+
+            <!-- Ambient Sounds Section -->
+            <section class="sounds-section">
+                <div class="sounds-container">
+                    <h2>Ambient Sounds</h2>
+                    <div class="sound-controls">
+                        <div class="volume-control">
+                            <label for="volumeSlider">Volume</label>
+                            <input type="range" id="volumeSlider" min="0" max="100" value="50">
+                            <span id="volumeValue">50%</span>
+                        </div>
+                    </div>
+                    <div class="sound-options">
+                        <button class="sound-btn active" data-sound="none">
+                            <span class="sound-icon">🔇</span>
+                            <span class="sound-name">None</span>
+                        </button>
+                        <button class="sound-btn" data-sound="rain">
+                            <span class="sound-icon">🌧️</span>
+                            <span class="sound-name">Rain</span>
+                        </button>
+                        <button class="sound-btn" data-sound="cafe">
+                            <span class="sound-icon">☕</span>
+                            <span class="sound-name">Cafe</span>
+                        </button>
+                        <button class="sound-btn" data-sound="lofi">
+                            <span class="sound-icon">🎵</span>
+                            <span class="sound-name">Lo-fi</span>
+                        </button>
+                        <button class="sound-btn" data-sound="forest">
+                            <span class="sound-icon">🌲</span>
+                            <span class="sound-name">Forest</span>
+                        </button>
+                        <button class="sound-btn" data-sound="ocean">
+                            <span class="sound-icon">🌊</span>
+                            <span class="sound-name">Ocean</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Statistics Section -->
+        <section class="stats-section">
+            <div class="stats-container">
+                <h2>Today's Progress</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="sessionsCompleted">0</div>
+                        <div class="stat-label">Sessions Completed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="tasksCompleted">0</div>
+                        <div class="stat-label">Tasks Completed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalFocusTime">0 min</div>
+                        <div class="stat-label">Total Focus Time</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
